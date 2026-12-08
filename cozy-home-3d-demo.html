@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cozy Home &amp; Little Learners — Coloring Books for Ages 3–6</title>
+<meta name="description" content="Coloring and tracing books for ages 3–6. Paperbacks on Amazon, instant printables in our Shopify store. Demo 3D landing page — not live.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#fdf6ec; --cream2:#f7ead6; --terra:#c96f4a; --terra-d:#a85436;
+    --ink:#3b2f2a; --soft:#7a6a63; --sage:#8a9b7a; --sky:#7ba7bc; --sun:#e8b04b;
+    --card:#fffdf8; --line:#ead9c2;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:'Nunito',system-ui,sans-serif;background:var(--cream);color:var(--ink);line-height:1.6;overflow-x:hidden}
+  h1,h2,h3{font-family:'Playfair Display',serif;line-height:1.15}
+  a{color:inherit}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+
+  /* ---------- header ---------- */
+  header{position:sticky;top:0;z-index:20;background:rgba(253,246,236,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 20px;max-width:1080px;margin:0 auto}
+  .brand{font-family:'Playfair Display',serif;font-weight:700;font-size:1.15rem;color:var(--terra-d);text-decoration:none}
+  .brand small{display:block;font-family:'Nunito',sans-serif;font-weight:700;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+  .nav-links{display:flex;gap:22px;font-weight:700;font-size:.92rem}
+  .nav-links a{text-decoration:none;color:var(--ink)}
+  .nav-links a:hover{color:var(--terra-d)}
+  .btn{display:inline-block;background:var(--terra);color:#fff;text-decoration:none;font-weight:800;padding:12px 22px;border-radius:999px;border:0;cursor:pointer;font-size:.95rem;transition:transform .2s,background .2s}
+  .btn:hover{background:var(--terra-d);transform:translateY(-2px)}
+  .btn.ghost{background:transparent;color:var(--terra-d);border:2px solid var(--terra)}
+  .btn.small{padding:9px 16px;font-size:.85rem}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;min-height:560px;display:flex;align-items:center;overflow:hidden;background:linear-gradient(180deg,#fdf6ec 0%,#f9e9d2 100%)}
+  #scene{position:absolute;inset:0;width:100%;height:100%;display:block}
+  .hero-inner{position:relative;z-index:2;max-width:1080px;margin:0 auto;padding:72px 20px;width:100%}
+  .eyebrow{display:inline-block;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:800;font-size:.8rem;letter-spacing:.06em;color:var(--terra-d)}
+  .hero h1{font-size:clamp(2.4rem,6vw,4rem);max-width:640px;margin:18px 0 14px}
+  .hero h1 em{color:var(--terra-d);font-style:normal}
+  .hero p.lede{font-size:1.15rem;color:var(--soft);max-width:520px;margin-bottom:26px}
+  .hero-cta{display:flex;gap:12px;flex-wrap:wrap}
+  .hero-note{margin-top:18px;font-size:.85rem;color:var(--soft)}
+  .scroll-hint{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);z-index:2;font-size:.8rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);animation:bob 2.4s ease-in-out infinite}
+  @keyframes bob{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,6px)}}
+
+  /* ---------- strip ---------- */
+  .strip{background:var(--terra-d);color:#fff;padding:14px 0;overflow:hidden}
+  .strip-track{display:flex;gap:0;white-space:nowrap;font-weight:800;letter-spacing:.05em;animation:slide 26s linear infinite}
+  .strip-track span{padding:0 26px;font-size:.95rem}
+  @keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+  /* ---------- sections ---------- */
+  section{padding:64px 0}
+  .sec-head{text-align:center;max-width:640px;margin:0 auto 40px}
+  .sec-head h2{font-size:clamp(1.7rem,3.5vw,2.3rem);margin-bottom:10px}
+  .sec-head p{color:var(--soft)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:22px}
+  .book{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;transition:transform .25s,box-shadow .25s}
+  .book:hover{transform:translateY(-6px);box-shadow:0 18px 34px rgba(59,47,42,.14)}
+  .cover{height:190px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#fff;text-align:center;padding:18px;position:relative}
+  .cover .badge{position:absolute;top:12px;left:12px;background:rgba(255,255,255,.92);color:var(--ink);font-size:.72rem;font-weight:800;padding:4px 10px;border-radius:999px}
+  .cover .emoji{font-size:2.6rem;line-height:1}
+  .cover h3{font-size:1.35rem;color:#fff}
+  .cover p{font-size:.85rem;opacity:.92}
+  .c-land{background:linear-gradient(135deg,#c96f4a,#a85436)}
+  .c-water{background:linear-gradient(135deg,#5b8fa8,#3f6d84)}
+  .c-air{background:linear-gradient(135deg,#7ba7bc,#5d8296)}
+  .c-space{background:linear-gradient(135deg,#4a4a72,#2e2e4e)}
+  .c-landmarks{background:linear-gradient(135deg,#8a9b7a,#66794f)}
+  .c-trees{background:linear-gradient(135deg,#7a9e6d,#527a45)}
+  .book-body{padding:18px 20px 20px}
+  .book-body p{font-size:.93rem;color:var(--soft);margin-bottom:12px}
+  .price-row{display:flex;align-items:baseline;gap:10px;margin-bottom:14px}
+  .price{font-family:'Playfair Display',serif;font-size:1.35rem;font-weight:700}
+  .price small{font-family:'Nunito',sans-serif;font-size:.8rem;color:var(--soft);font-weight:700}
+  .links{display:flex;gap:8px;flex-wrap:wrap}
+  .links a{font-size:.82rem;font-weight:800;text-decoration:none;border:1.5px solid var(--line);border-radius:999px;padding:7px 13px;color:var(--ink)}
+  .links a:hover{border-color:var(--terra);color:var(--terra-d)}
+
+  /* ---------- worksheet teaser ---------- */
+  .worksheets{background:var(--cream2);border-radius:28px;padding:40px;display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:center}
+  .worksheets h2{font-size:1.8rem;margin-bottom:10px}
+  .worksheets p{color:var(--soft);margin-bottom:18px}
+  .ws-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 12px 26px rgba(59,47,42,.10)}
+  .ws-card .ws-head{display:flex;justify-content:space-between;font-weight:800;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);border-bottom:2px dashed var(--line);padding-bottom:10px;margin-bottom:14px}
+  .ws-row{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #f3e7d3;font-weight:700}
+  .ws-row:last-child{border-bottom:0}
+  .ws-row .n{width:26px;height:26px;border-radius:50%;background:var(--cream2);display:flex;align-items:center;justify-content:center;font-size:.85rem}
+
+  /* ---------- why ---------- */
+  .why{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px}
+  .why div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px}
+  .why .ic{font-size:1.7rem;margin-bottom:8px}
+  .why h3{font-size:1.1rem;margin-bottom:6px}
+  .why p{font-size:.92rem;color:var(--soft)}
+
+  footer{background:#2e2622;color:#e8dccf;padding:40px 0 30px;font-size:.9rem}
+  footer a{color:#f3c9a8}
+  .foot-note{margin-top:18px;padding-top:16px;border-top:1px solid rgba(255,255,255,.15);font-size:.8rem;opacity:.75}
+
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  @media (max-width:720px){
+    .nav-links{display:none}
+    .worksheets{grid-template-columns:1fr;padding:28px 22px}
+    .hero{min-height:520px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="nav">
+    <a class="brand" href="#">Cozy Home <small>&amp; Little Learners</small></a>
+    <div class="nav-links">
+      <a href="#books">Books</a>
+      <a href="#worksheets">Free worksheets</a>
+      <a href="#why">Why parents love them</a>
+    </div>
+    <a class="btn small" href="https://cozyhomelearners.myshopify.com/pages/coloring-books" target="_blank" rel="noopener">Shop printables</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <div class="hero-inner">
+    <span class="eyebrow">✏️ Ages 3–6 &nbsp;·&nbsp; Screen-free learning</span>
+    <h1>Little hands.<br>Big <em>imaginations.</em></h1>
+    <p class="lede">Coloring, tracing and first-words books your child will actually finish — vehicles, landmarks, trees and flowers, one friendly page at a time.</p>
+    <div class="hero-cta">
+      <a class="btn" href="#books">Browse the books</a>
+      <a class="btn ghost" href="#worksheets">Try a free worksheet</a>
+    </div>
+    <p class="hero-note">Paperbacks from $7.99 on Amazon · Instant printables $4.99 CAD in our store</p>
+  </div>
+  <div class="scroll-hint">Scroll ↓</div>
+</section>
+
+<div class="strip" aria-hidden="true">
+  <div class="strip-track">
+    <span>🚗 Land Vehicles</span><span>🚢 Water Vehicles</span><span>✈️ Air Vehicles</span><span>🚀 Space Vehicles</span><span>🗼 Landmarks</span><span>🌸 Trees &amp; Flowers</span><span>🔤 Alphabet Tracing</span><span>🔢 Number Tracing</span>
+    <span>🚗 Land Vehicles</span><span>🚢 Water Vehicles</span><span>✈️ Air Vehicles</span><span>🚀 Space Vehicles</span><span>🗼 Landmarks</span><span>🌸 Trees &amp; Flowers</span><span>🔤 Alphabet Tracing</span><span>🔢 Number Tracing</span>
+  </div>
+</div>
+
+<section id="books">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2>Our books</h2>
+      <p>Every book is 30 pages, one picture per page, made for crayons and colored pencils. Pick a paperback for the shelf, or a printable for tonight.</p>
+    </div>
+    <div class="grid">
+      <article class="book reveal">
+        <div class="cover c-land"><span class="badge">Ages 3–6</span><span class="emoji">🚗</span><h3>Color &amp; Learn: Land Vehicles</h3><p>28 vehicles to color &amp; name</p></div>
+        <div class="book-body"><p>Fire trucks, tractors, school buses — the everyday machines little ones love, with a one-line caption on every page.</p>
+          <div class="price-row"><span class="price">$7.99 <small>paperback</small></span><span class="price">$4.99 <small>CAD printable</small></span></div>
+          <div class="links"><a href="https://www.amazon.com/dp/B0HPP5VZL6?&linkCode=ll2&tag=cozyhomelea07-20&linkId=c91a8912db39970ee227edd6bb84a7a5&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl" target="_blank" rel="noopener">Amazon paperback</a><a href="https://cozyhomelearners.myshopify.com/pages/coloring-books" target="_blank" rel="noopener">Shopify printable</a></div></div>
+      </article>
+      <article class="book reveal">
+        <div class="cover c-water"><span class="badge">Ages 3–6</span><span class="emoji">🚢</span><h3>Color &amp; Learn: Water Vehicles</h3><p>Boats, ships &amp; submarines</p></div>
+        <div class="book-body"><p>From sailboats to submarines — gentle pages that build first words about the water.</p>
+          <div class="price-row"><span class="price">$7.99 <small>paperback</small></span><span class="price">$4.99 <small>CAD printable</small></span></div>
+          <div class="links"><a href="https://www.amazon.com/dp/B0HPK12CMV?&linkCode=ll2&tag=cozyhomelea07-20&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl" target="_blank" rel="noopener">Amazon paperback</a><a href="https://cozyhomelearners.myshopify.com/pages/coloring-books" target="_blank" rel="noopener">Shopify printable</a></div></div>
+      </article>
+      <article class="book reveal">
+        <div class="cover c-air"><span class="badge">Ages 3–6</span><span class="emoji">✈️</span><h3>Color &amp; Learn: Air Vehicles</h3><p>Planes, jets &amp; helicopters</p></div>
+        <div class="book-body"><p>Everything that flies, drawn big and simple for small hands and big imaginations.</p>
+          <div class="price-row"><span class="price">$7.99 <small>paperback</small></span><span class="price">$4.99 <small>CAD printable</small></span></div>
+          <div class="links"><a href="https://www.amazon.com/dp/B0HPP165GV?&linkCode=ll2&tag=cozyhomelea07-20&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl" target="_blank" rel="noopener">Amazon paperback</a><a href="https://cozyhomelearners.myshopify.com/pages/coloring-books" target="_blank" rel="noopener">Shopify printable</a></div></div>
+      </article>
+      <article class="book reveal">
+        <div class="cover c-space"><span class="badge">Ages 3–6</span><span class="emoji">🚀</span><h3>Color &amp; Learn: Space Vehicles</h3><p>Rockets, rovers &amp; satellites</p></div>
+        <div class="book-body"><p>Blast off with rockets, rovers and satellites — space words for curious little astronauts.</p>
+          <div class="price-row"><span class="price">$7.99 <small>paperback</small></span><span class="price">$4.99 <small>CAD printable</small></span></div>
+          <div class="links"><a href="https://www.amazon.com/dp/B0HPK3CL53?&linkCode=ll2&tag=cozyhomelea07-20&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl" target="_blank" rel="noopener">Amazon paperback</a><a href="https://cozyhomelearners.myshopify.com/pages/coloring-books" target="_blank" rel="noopener">Shopify printable</a></div></div>
+      </article>
+      <article class="book reveal">
+        <div class="cover c-landmarks"><span class="badge">Ages 3–6</span><span class="emoji">🗼</span><h3>Color &amp; Learn: Landmarks</h3><p>Famous places, page by page</p></div>
+        <div class="book-body"><p>Pyramids, the Colosseum and more — a first trip around the world, in crayon.</p>
+          <div class="price-row"><span class="price">$7.99 <small>paperback</small></span><span class="price">$4.99 <small>CAD printable</small></span></div>
+          <div class="links"><a href="https://www.amazon.com/dp/B0HSK8R2YN?&linkCode=ll2&tag=cozyhomelea07-20&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl" target="_blank" rel="noopener">Amazon paperback</a><a href="https://cozyhomelearners.myshopify.com/pages/coloring-books" target="_blank" rel="noopener">Shopify printable</a></div></div>
+      </article>
+      <article class="book reveal">
+        <div class="cover c-trees"><span class="badge">Ages 3–6</span><span class="emoji">🌸</span><h3>Color &amp; Learn: Trees &amp; Flowers</h3><p>Nature to color &amp; learn</p></div>
+        <div class="book-body"><p>Trees, blossoms and blooms — calm pages that teach nature words while little hands color.</p>
+          <div class="price-row"><span class="price">$7.99 <small>paperback</small></span><span class="price">$4.99 <small>CAD printable</small></span></div>
+          <div class="links"><a href="https://www.amazon.com/dp/B0HSL2XRS1?&linkCode=ll2&tag=cozyhomelea07-20&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl" target="_blank" rel="noopener">Amazon paperback</a><a href="https://cozyhomelearners.myshopify.com/pages/coloring-books" target="_blank" rel="noopener">Shopify printable</a></div></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="worksheets">
+  <div class="wrap">
+    <div class="worksheets reveal">
+      <div>
+        <h2>Free worksheets, every week</h2>
+        <p>Count-the-vehicles maths, missing-letter spelling, picture-word matching — original classroom-style sheets with a NAME and DATE header, free on our Facebook page. The best sets become printables in the store.</p>
+        <a class="btn" href="https://www.facebook.com/profile.php?id=61596623587836" target="_blank" rel="noopener">Follow on Facebook</a>
+      </div>
+      <div class="ws-card">
+        <div class="ws-head"><span>Count the Vehicles</span><span>Name: ______ &nbsp; Date: ______</span></div>
+        <div class="ws-row"><span class="n">1</span> 🚗 🚗 🚗 — How many cars? ___</div>
+        <div class="ws-row"><span class="n">2</span> 🚌 🚌 — How many buses? ___</div>
+        <div class="ws-row"><span class="n">3</span> 🚒 — How many fire trucks? ___</div>
+        <div class="ws-row"><span class="n">4</span> 🚜 🚜 🚜 🚜 — How many tractors? ___</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="why">
+  <div class="wrap">
+    <div class="sec-head reveal"><h2>Why parents love them</h2></div>
+    <div class="why">
+      <div class="reveal"><div class="ic">🖍️</div><h3>Made for crayons</h3><p>Thick, simple outlines and one picture per page — no fiddly details, no bleed-through worries.</p></div>
+      <div class="reveal"><div class="ic">📖</div><h3>Words with every picture</h3><p>A short caption on each page builds vocabulary while they color. Learning, without a lesson.</p></div>
+      <div class="reveal"><div class="ic">🏠</div><h3>Home or classroom</h3><p>Works at the kitchen table or in a classroom — NAME/DATE headers included on the worksheet sets.</p></div>
+      <div class="reveal"><div class="ic">💰</div><h3>Honest prices</h3><p>$7.99 paperbacks, $4.99 printables. No subscriptions, no upsells, no surprises.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <strong style="font-family:'Playfair Display',serif;font-size:1.1rem">Cozy Home &amp; Little Learners</strong>
+    <p style="margin-top:8px">Coloring &amp; tracing books for ages 3–6.<br>
+    Paperbacks on <a href="https://www.amazon.ca/s?k=color+and+learn" target="_blank" rel="noopener">Amazon</a> · Printables at <a href="https://cozyhomelearners.myshopify.com" target="_blank" rel="noopener">cozyhomelearners.myshopify.com</a></p>
+    <p class="foot-note">Demo page built Dec 3, 2026 to test a 3D animated website for our own store. Not a live storefront — prices and links to be re-checked before any real use. As an Amazon Associate we may earn from qualifying purchases.</p>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+(function(){
+  "use strict";
+  /* ---------- scroll reveal (works with or without GSAP) ---------- */
+  var revealEls = document.querySelectorAll('.reveal');
+  function revealOnScroll(){
+    var h = window.innerHeight * 0.88;
+    revealEls.forEach(function(el){
+      if (el.getBoundingClientRect().top < h) el.classList.add('in');
+    });
+  }
+  window.addEventListener('scroll', revealOnScroll, {passive:true});
+  revealOnScroll();
+
+  /* ---------- 3D hero: floating books & shapes ---------- */
+  var canvas = document.getElementById('scene');
+  if (!window.THREE || !canvas) return;               // page still works without 3D
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var renderer;
+  try {
+    renderer = new THREE.WebGLRenderer({canvas: canvas, alpha: true, antialias: true});
+  } catch (e) { return; }
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+
+  var scene = new THREE.Scene();
+  var camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
+  camera.position.set(0, 0, 14);
+
+  scene.add(new THREE.AmbientLight(0xffffff, 0.75));
+  var key = new THREE.DirectionalLight(0xffffff, 0.9); key.position.set(5, 8, 6); scene.add(key);
+  var fill = new THREE.DirectionalLight(0xf7ead6, 0.5); fill.position.set(-6, -3, 4); scene.add(fill);
+
+  var palette = [0xc96f4a, 0x7ba7bc, 0x8a9b7a, 0xe8b04b, 0x4a4a72, 0xa85436];
+  var group = new THREE.Group();
+  var floaters = [];
+
+  function bookMesh(color, w, h, d){
+    var g = new THREE.Group();
+    var cover = new THREE.Mesh(
+      new THREE.BoxGeometry(w, h, d),
+      new THREE.MeshStandardMaterial({color: color, roughness: 0.55, metalness: 0.05})
+    );
+    var pages = new THREE.Mesh(
+      new THREE.BoxGeometry(w * 0.92, h * 0.94, d * 1.15),
+      new THREE.MeshStandardMaterial({color: 0xfffdf8, roughness: 0.9})
+    );
+    pages.position.z = -d * 0.12;
+    var band = new THREE.Mesh(
+      new THREE.BoxGeometry(w * 0.16, h, d * 1.06),
+      new THREE.MeshStandardMaterial({color: 0xffffff, roughness: 0.6})
+    );
+    band.position.x = -w * 0.34;
+    g.add(pages, cover, band);
+    return g;
+  }
+
+  var specs = [
+    {c: 0xc96f4a, x:  4.6, y:  1.1, z: 0, rx: 0.15, ry: -0.5, s: 1.15, sp: 0.9},
+    {c: 0x7ba7bc, x:  5.6, y: -1.4, z: -1, rx: -0.2, ry: -0.35, s: 0.95, sp: 1.2},
+    {c: 0x8a9b7a, x:  3.9, y: -2.2, z: -2, rx: 0.25, ry: -0.6, s: 0.8, sp: 0.7},
+    {c: 0xe8b04b, x:  6.4, y:  2.4, z: -2, rx: 0.1, ry: -0.45, s: 0.7, sp: 1.0},
+    {c: 0x4a4a72, x:  4.9, y:  0.1, z: -3, rx: -0.15, ry: -0.3, s: 0.6, sp: 1.4}
+  ];
+  specs.forEach(function(sp, i){
+    var b = bookMesh(sp.c, 1.9, 2.5, 0.28);
+    b.position.set(sp.x, sp.y, sp.z);
+    b.rotation.set(sp.rx, sp.ry, (i % 2 ? -1 : 1) * 0.08);
+    b.scale.setScalar(sp.s);
+    b.userData = {baseY: sp.y, speed: sp.sp, phase: i * 1.3, baseRy: sp.ry};
+    group.add(b); floaters.push(b);
+  });
+
+  // soft floating shapes for depth
+  var shapes = [];
+  [[-5.5, 2.2, -2, 0.5, 0xe8b04b, 'sphere'], [6.8, -0.4, -3, 0.42, 0xc96f4a, 'torus'], [-4.8, -2.4, -3, 0.55, 0x7ba7bc, 'cone']].forEach(function(s, i){
+    var geo = s[5] === 'sphere' ? new THREE.SphereGeometry(s[3], 24, 24)
+            : s[5] === 'torus' ? new THREE.TorusGeometry(s[3], 0.14, 12, 32)
+            : new THREE.ConeGeometry(s[3], s[3] * 1.8, 24);
+    var m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({color: s[4], roughness: 0.5}));
+    m.position.set(s[0], s[1], s[2]);
+    m.userData = {baseY: s[1], speed: 0.8 + i * 0.25, phase: i * 2.1};
+    group.add(m); shapes.push(m);
+  });
+  scene.add(group);
+
+  var mouseX = 0, mouseY = 0;
+  window.addEventListener('mousemove', function(e){
+    mouseX = (e.clientX / window.innerWidth - 0.5);
+    mouseY = (e.clientY / window.innerHeight - 0.5);
+  }, {passive:true});
+
+  function resize(){
+    var w = canvas.clientWidth || canvas.parentElement.clientWidth;
+    var h = canvas.clientHeight || canvas.parentElement.clientHeight;
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+    // pull the 3D cluster right on narrow screens so it never covers the text
+    group.position.x = w < 720 ? 2.6 : 0;
+    group.visible = w >= 560;
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  var clock = new THREE.Clock();
+  var running = true;
+  document.addEventListener('visibilitychange', function(){
+    running = !document.hidden;
+    if (running) requestAnimationFrame(tick);
+  });
+
+  function tick(){
+    if (!running) return;
+    requestAnimationFrame(tick);
+    var t = clock.getElapsedTime();
+    floaters.forEach(function(b){
+      var u = b.userData;
+      b.position.y = u.baseY + Math.sin(t * u.speed + u.phase) * 0.22;
+      b.rotation.y = u.baseRy + Math.sin(t * 0.4 + u.phase) * 0.12;
+    });
+    shapes.forEach(function(m){
+      var u = m.userData;
+      m.position.y = u.baseY + Math.sin(t * u.speed + u.phase) * 0.18;
+      m.rotation.x = t * 0.25; m.rotation.y = t * 0.3;
+    });
+    group.rotation.y += ((mouseX * 0.25) - group.rotation.y) * 0.04;
+    group.rotation.x += ((-mouseY * 0.15) - group.rotation.x) * 0.04;
+    renderer.render(scene, camera);
+  }
+  if (!reduceMotion) tick(); else renderer.render(scene, camera);
+
+  /* ---------- GSAP polish (optional) ---------- */
+  if (window.gsap) {
+    gsap.from('.hero h1', {y: 30, opacity: 0, duration: 0.9, ease: 'power3.out', delay: 0.1});
+    gsap.from('.hero .lede, .hero-cta, .hero-note', {y: 20, opacity: 0, duration: 0.8, stagger: 0.12, ease: 'power3.out', delay: 0.35});
+    if (window.ScrollTrigger) {
+      gsap.registerPlugin(ScrollTrigger);
+      gsap.utils.toArray('.book').forEach(function(el, i){
+        gsap.from(el, {y: 40, opacity: 0, duration: 0.7, delay: (i % 3) * 0.08, ease: 'power3.out',
+          scrollTrigger: {trigger: el, start: 'top 88%'}});
+      });
+    }
+  }
+})();
+</script>
+</body>
+</html>
